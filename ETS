@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Everyday Tools | Free Calculators</title>
+  <meta name="description" content="Free online calculators: loan, savings, tip, BMI, unit converter, and password generator. Fast, private, and mobile-friendly."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f172a; --card:#0b1226; --muted:#9aa5b1; --text:#e5e7eb; --accent:#22c55e; --primary:#2563eb; --border:#1f2a44;
+    }
+    * { box-sizing: border-box }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial; background: linear-gradient(180deg,#0b1022,#0f172a); color: var(--text);}
+    a{ color: #93c5fd; text-decoration: none }
+    header { position: sticky; top:0; z-index:10; background: rgba(11,16,34,0.8); backdrop-filter: blur(8px); border-bottom:1px solid var(--border); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+    .brand .logo { width:32px; height:32px; border-radius:8px; background: linear-gradient(135deg,#22c55e,#06b6d4); display:flex; align-items:center; justify-content:center; color:#001b0f; font-weight:800; }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(12, 1fr); }
+    .hero { padding: 28px 0 12px }
+    .hero h1 { font-size: clamp(24px, 4vw, 40px); margin: 0 0 8px }
+    .hero p { color: var(--muted); margin: 0 0 16px }
+    .cards { margin-top: 8px }
+    .card { grid-column: span 12; background: radial-gradient(1200px 400px at -20% -30%, #1b233f 0%, transparent 60%), var(--card); border:1px solid var(--border); border-radius: 14px; padding: 16px; }
+    @media(min-width:720px){
+      .card.half { grid-column: span 6 }
+      .card.third { grid-column: span 4 }
+    }
+    .card h2 { font-size: 18px; margin: 0 0 10px }
+    .card p.small { color: var(--muted); margin-top: 6px; font-size: 13px }
+    label { font-size: 13px; color: var(--muted); display:block; margin: 10px 0 6px }
+    input, select { width: 100%; padding: 10px 12px; background: #0c1530; border: 1px solid var(--border); border-radius: 10px; color: var(--text); outline:none }
+    .row { display:grid; grid-template-columns: 1fr; gap:10px }
+    @media(min-width:680px){ .row.two { grid-template-columns: 1fr 1fr } .row.three { grid-template-columns: repeat(3,1fr) } }
+    .btn { background: linear-gradient(135deg,var(--accent),#16a34a); padding: 10px 14px; border-radius: 10px; color:#001b0f; font-weight:700; border:none; cursor:pointer }
+    .mutebtn { background: #0c1530; border: 1px dashed var(--border); padding: 10px 12px; border-radius:10px; color: var(--muted); cursor:pointer }
+    .result { margin-top: 10px; background: #0c1530; border:1px solid var(--border); padding: 12px; border-radius: 10px; }
+    .ads { margin: 10px 0; background: #0c1530; border: 1px dashed #334; border-radius: 10px; padding: 8px; text-align:center; color:#8aa; font-size: 12px }
+    footer { border-top:1px solid var(--border); margin-top: 24px; color: var(--muted) }
+    .pill { display:inline-block; padding: 6px 10px; font-size: 12px; border-radius: 999px; background: #0c1530; border:1px solid var(--border); color:#a7f3d0; }
+    .faq { margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .hidden { display:none }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="grid" style="align-items:center">
+        <div style="grid-column: span 8">
+          <div class="brand">
+            <div class="logo">ET</div>
+            <div>Everyday Tools</div>
+            <span class="pill">Free & Private</span>
+          </div>
+        </div>
+        <nav style="grid-column: span 4; text-align:right; font-size:14px;">
+          <a href="#loan">Loan</a> ·
+          <a href="#savings">Savings</a> ·
+          <a href="#tip">Tip</a> ·
+          <a href="#bmi">BMI</a> ·
+          <a href="#convert">Convert</a> ·
+          <a href="#passwords">Passwords</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Free Online Calculators That Just Work</h1>
+      <p>Fast, accurate, and ad‑supported tools. No tracking cookies, no sign‑ups, no nonsense.</p>
+      <div class="ads">Ad placement — replace with AdSense code once approved.</div>
+    </section>
+
+    <section id="loan" class="grid cards">
+      <div class="card half">
+        <h2>Loan Calculator</h2>
+        <div class="row two">
+          <div>
+            <label>Loan Amount</label>
+            <input id="loanAmount" type="number" value="25000" min="0" />
+          </div>
+          <div>
+            <label>APR (%)</label>
+            <input id="loanRate" type="number" step="0.01" value="6.5" />
+          </div>
+          <div>
+            <label>Term (years)</label>
+            <input id="loanYears" type="number" value="5" />
+          </div>
+          <div style="align-self:end">
+            <button class="btn" onclick="calcLoan()">Calculate</button>
+          </div>
+        </div>
+        <div id="loanResult" class="result">Monthly payment will appear here.</div>
+        <p class="small">Tip: Extra payments can shorten your schedule and slash interest.</p>
+      </div>
+
+      <div class="card half">
+        <h2>About Loan Calculator</h2>
+        <p class="small">This tool uses the standard amortization formula 
+          M = P · r · (1+r)^n / ((1+r)^n − 1). We do not store your inputs. 
+          Consider comparing lenders for better APRs.</p>
+        <div class="ads">Ad placement — 300x250</div>
+      </div>
+    </section>
+
+    <section id="savings" class="grid cards">
+      <div class="card half">
+        <h2>Savings Growth</h2>
+        <div class="row two">
+          <div><label>Starting Balance</label><input id="savStart" type="number" value="1000"/></div>
+          <div><label>Monthly Contribution</label><input id="savMonthly" type="number" value="200"/></div>
+          <div><label>Annual Return (%)</label><input id="savRate" type="number" step="0.1" value="5"/></div>
+          <div><label>Years</label><input id="savYears" type="number" value="10"/></div>
+          <div style="align-self:end"><button class="btn" onclick="calcSavings()">Calculate</button></div>
+        </div>
+        <div id="savResult" class="result">Projected balance will appear here.</div>
+        <p class="small">Assumes monthly compounding and constant return, for illustration only.</p>
+      </div>
+
+      <div class="card half">
+        <h2>How It Works</h2>
+        <p class="small">Compound interest means your money earns returns on prior returns. 
+          Actual performance varies. This tool is for education, not advice.</p>
+        <div class="ads">Ad placement — 300x250</div>
+      </div>
+    </section>
+
+    <section id="tip" class="grid cards">
+      <div class="card third">
+        <h2>Tip Calculator</h2>
+        <label>Bill Amount</label><input id="tipBill" type="number" step="0.01" value="48.90"/>
+        <label>Tip (%)</label><input id="tipPct" type="number" step="1" value="18"/>
+        <label>People</label><input id="tipPeople" type="number" value="2"/>
+        <button class="btn" onclick="calcTip()">Calculate</button>
+        <div id="tipResult" class="result">Tip and per-person split will appear here.</div>
+      </div>
+
+      <div class="card third">
+        <h2>BMI Calculator</h2>
+        <label>Height</label>
+        <div class="row two">
+          <input id="bmiCm" type="number" placeholder="cm" />
+          <input id="bmiIn" type="number" placeholder="inches (optional)" />
+        </div>
+        <label>Weight</label>
+        <div class="row two">
+          <input id="bmiKg" type="number" placeholder="kg" />
+          <input id="bmiLb" type="number" placeholder="lbs (optional)" />
+        </div>
+        <button class="btn" onclick="calcBMI()">Calculate</button>
+        <div id="bmiResult" class="result">Your BMI will appear here.</div>
+      </div>
+
+      <div class="card third">
+        <h2>Password Generator</h2>
+        <label>Length</label><input id="pwLen" type="number" value="16"/>
+        <div class="row two">
+          <label><input type="checkbox" id="pwUpper" checked/> Uppercase</label>
+          <label><input type="checkbox" id="pwLower" checked/> Lowercase</label>
+          <label><input type="checkbox" id="pwNum" checked/> Numbers</label>
+          <label><input type="checkbox" id="pwSym" /> Symbols</label>
+        </div>
+        <button class="btn" onclick="genPassword()">Generate</button>
+        <div class="row two">
+          <input id="pwOut" readonly />
+          <button class="mutebtn" onclick="copyPw()">Copy</button>
+        </div>
+        <p class="small">Passwords are generated locally in your browser.</p>
+      </div>
+    </section>
+
+    <section id="convert" class="grid cards">
+      <div class="card half">
+        <h2>Unit Converter</h2>
+        <div class="row two">
+          <div>
+            <label>Category</label>
+            <select id="convCat" onchange="populateUnits()">
+              <option value="length">Length</option>
+              <option value="weight">Weight</option>
+              <option value="temp">Temperature</option>
+            </select>
+          </div>
+          <div>
+            <label>Value</label>
+            <input id="convVal" type="number" value="1" />
+          </div>
+          <div>
+            <label>From</label>
+            <select id="convFrom"></select>
+          </div>
+          <div>
+            <label>To</label>
+            <select id="convTo"></select>
+          </div>
+          <div style="align-self:end">
+            <button class="btn" onclick="convert()">Convert</button>
+          </div>
+        </div>
+        <div id="convResult" class="result">Converted value will appear here.</div>
+      </div>
+
+      <div class="card half">
+        <h2>FAQ</h2>
+        <div class="faq">Are these tools free? Yes. Supported by privacy-friendly ads.</div>
+        <div class="faq">Do you store my data? No. All calculations run locally in your browser.</div>
+        <div class="faq">How do you make money? Ads placed in non-intrusive areas on each page.</div>
+        <div class="ads">Ad placement — 300x250</div>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <div class="grid">
+        <div class="card" style="grid-column: span 12;">
+          <strong>Everyday Tools</strong> — © <span id="yr"></span> — <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function money(n){ return n.toLocaleString(undefined,{style:'currency',currency:'USD'}); }
+
+    // Loan Calculator
+    function calcLoan(){
+      const P = parseFloat(document.getElementById('loanAmount').value||0);
+      const annual = parseFloat(document.getElementById('loanRate').value||0)/100;
+      const years = parseFloat(document.getElementById('loanYears').value||0);
+      const n = years*12;
+      const r = annual/12;
+      if(P<=0 || years<=0) return show('loanResult','Please enter valid values.');
+      if(r===0){
+        const m = P/n;
+        return show('loanResult', `Monthly: ${money(m)} | Total: ${money(m*n)} | Interest: ${money(0)}`);
+      }
+      const m = P * r * Math.pow(1+r, n) / (Math.pow(1+r, n)-1);
+      const total = m*n, interest = total - P;
+      show('loanResult', `Monthly: ${money(m)} | Total: ${money(total)} | Interest: ${money(interest)}`);
+    }
+
+    // Savings Growth
+    function calcSavings(){
+      let S = parseFloat(document.getElementById('savStart').value||0);
+      const M = parseFloat(document.getElementById('savMonthly').value||0);
+      const R = parseFloat(document.getElementById('savRate').value||0)/100;
+      const Y = parseFloat(document.getElementById('savYears').value||0);
+      const r = R/12, n = Y*12;
+      let bal = S * Math.pow(1+r, n) + M * (Math.pow(1+r, n)-1)/r;
+      if(!isFinite(bal)) bal = S + M*n; // handle r=0
+      show('savResult', `Projected Balance: ${money(bal)} after ${Y} years`);
+    }
+
+    // Tip
+    function calcTip(){
+      const bill = parseFloat(document.getElementById('tipBill').value||0);
+      const pct = parseFloat(document.getElementById('tipPct').value||0)/100;
+      const people = Math.max(1, parseInt(document.getElementById('tipPeople').value||1,10));
+      const tip = bill*pct, total = bill+tip, per = total/people;
+      show('tipResult', `Tip: ${money(tip)} | Total: ${money(total)} | Per Person: ${money(per)}`);
+    }
+
+    // BMI
+    function calcBMI(){
+      let h = parseFloat(document.getElementById('bmiCm').value||0)/100;
+      const i = parseFloat(document.getElementById('bmiIn').value||0);
+      if(i) h = (i*2.54)/100;
+      let w = parseFloat(document.getElementById('bmiKg').value||0);
+      const lb = parseFloat(document.getElementById('bmiLb').value||0);
+      if(lb) w = lb*0.45359237;
+      if(h<=0||w<=0) return show('bmiResult','Please enter valid height and weight.');
+      const bmi = w/(h*h);
+      const cat = bmi<18.5?'Underweight':bmi<25?'Normal':bmi<30?'Overweight':'Obese';
+      show('bmiResult', `BMI: ${bmi.toFixed(1)} (${cat})`);
+    }
+
+    // Passwords
+    function genPassword(){
+      const len = Math.max(4, parseInt(document.getElementById('pwLen').value||12,10));
+      const useU = document.getElementById('pwUpper').checked;
+      const useL = document.getElementById('pwLower').checked;
+      const useN = document.getElementById('pwNum').checked;
+      const useS = document.getElementById('pwSym').checked;
+      let sets = [];
+      if(useU) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+      if(useL) sets.push('abcdefghijklmnopqrstuvwxyz');
+      if(useN) sets.push('0123456789');
+      if(useS) sets.push('!@#$%^&*()-_=+[]{};:,.<>/?');
+      if(sets.length===0){ sets = ['abcdefghijklmnopqrstuvwxyz']; }
+      let all = sets.join('');
+      let pw = '';
+      for(let i=0;i<len;i++){ pw += all[Math.floor(Math.random()*all.length)]; }
+      document.getElementById('pwOut').value = pw;
+    }
+    function copyPw(){
+      const el = document.getElementById('pwOut');
+      el.select(); el.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+    }
+
+    // Converter
+    const units = {
+      length: { m:1, km:1000, ft:0.3048, in:0.0254, mi:1609.344, cm:0.01 },
+      weight: { kg:1, g:0.001, lb:0.45359237, oz:0.0283495231 },
+      temp:   { C:'C', F:'F', K:'K' }
+    };
+    function populateUnits(){
+      const cat = document.getElementById('convCat').value;
+      const from = document.getElementById('convFrom');
+      const to = document.getElementById('convTo');
+      from.innerHTML=''; to.innerHTML='';
+      Object.keys(units[cat]).forEach(u=>{
+        const o1=document.createElement('option'); o1.value=u; o1.textContent=u; from.appendChild(o1);
+        const o2=document.createElement('option'); o2.value=u; o2.textContent=u; to.appendChild(o2);
+      });
+      if(cat==='temp'){ from.value='C'; to.value='F'; } else { from.value='m'; to.value='ft'; }
+    }
+    function convert(){
+      const cat = document.getElementById('convCat').value;
+      const val = parseFloat(document.getElementById('convVal').value||0);
+      const from = document.getElementById('convFrom').value;
+      const to = document.getElementById('convTo').value;
+      if(cat==='temp'){
+        let out = val;
+        // Celsius default internally
+        if(from==='F') out = (val-32)*5/9;
+        else if(from==='K') out = val-273.15;
+        else out = val; // C
+        if(to==='F') out = out*9/5+32;
+        else if(to==='K') out = out+273.15;
+        show('convResult', `${val} ${from} = ${out.toFixed(2)} ${to}`);
+        return;
+      }
+      const base = val*units[cat][from]; // to base unit
+      const res = base/units[cat][to];
+      show('convResult', `${val} ${from} = ${res.toFixed(4)} ${to}`);
+    }
+    populateUnits();
+
+    function show(id, html){ document.getElementById(id).innerHTML = html; }
+  </script>
+</body>
+</html>
+```
+
+Deploy and monetize in under 30 minutes:
+- Step 1: Create a GitHub repo, add index.html with the code above.
+- Step 2: Deploy to Netlify or Vercel (one-click from GitHub).
+- Step 3: Apply for Google AdSense. After approval, replace the “Ad placement” boxes with your AdSense script and slot. Place one ad block in each section (already marked).
+- Step 4: Add privacy.html and terms.html (I can generate them) to meet AdSense requirements.
+- Step 5: Submit yoursite.tld/sitemap.xml (optional; we can add) to Google Search Console.
+
+Optional upgrades for more revenue:
+- Add 10 more evergreen tools (mortgage, ROI, calorie, date difference, age calculator, APR/APY).
+- Create dedicated SEO pages per tool with FAQs and examples.
+- Add a small affiliate panel (e.g., credit card, budgeting apps) below finance tools.
+
+If you want, I can generate:
+- Privacy and Terms pages now.
+- A sitemap.xml and robots.txt.
+- 10 more tools and SEO copy blocks.
+
+Tell me the domain name you plan to use, and I’ll package the additional files tailored to that domain.
